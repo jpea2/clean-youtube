@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --fg: #0d0d0d;
+        --muted: #606060;
+        --line: #e5e5e5;
+        --accent: #cc0000;
+        --bg: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        width: 280px;
+        margin: 0;
+        font-family: "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--fg);
+        background: var(--bg);
+      }
+      header {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      header p {
+        margin: 2px 0 0;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .rows { padding: 6px 16px 12px; }
+      .group-title {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        padding: 12px 0 2px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .row:last-child { border-bottom: 0; }
+      .row.master label { font-weight: 600; }
+      .row label { font-size: 13px; cursor: pointer; }
+      .row .sub { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+      .rows.disabled .row:not(.master) { opacity: 0.4; pointer-events: none; }
+
+      /* Toggle switch */
+      .switch { position: relative; width: 38px; height: 22px; flex: 0 0 auto; }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .track {
+        position: absolute; inset: 0;
+        background: #cfcfcf; border-radius: 999px;
+        transition: background 0.15s ease;
+      }
+      .track::before {
+        content: ""; position: absolute;
+        height: 16px; width: 16px; left: 3px; top: 3px;
+        background: #fff; border-radius: 50%;
+        transition: transform 0.15s ease;
+      }
+      .switch input:checked + .track { background: var(--accent); }
+      .switch input:checked + .track::before { transform: translateX(16px); }
+      .switch input:focus-visible + .track { outline: 2px solid #1a73e8; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Clean YouTube</h1>
+      <p>Hide recommendations &amp; Shorts</p>
+    </header>
+
+    <div class="rows" id="rows">
+      <div class="row master">
+        <label for="enabled">Enable Clean YouTube</label>
+        <label class="switch">
+          <input type="checkbox" id="enabled" data-key="enabled" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="home">Home recommendations<span class="sub">Blank the home feed grid</span></label>
+        <label class="switch">
+          <input type="checkbox" id="home" data-key="home" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="shorts">Shorts<span class="sub">All Shorts shelves &amp; links</span></label>
+        <label class="switch">
+          <input type="checkbox" id="shorts" data-key="shorts" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="sidebar">Watch sidebar recs<span class="sub">"Up next" on video pages</span></label>
+        <label class="switch">
+          <input type="checkbox" id="sidebar" data-key="sidebar" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="chips">Filter chip bar<span class="sub">All / Music / Gaming…</span></label>
+        <label class="switch">
+          <input type="checkbox" id="chips" data-key="chips" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="group-title">Left sidebar / nav (off by default)</div>
+
+      <div class="row">
+        <label for="nav_explore">Explore<span class="sub">"Explore" nav item</span></label>
+        <label class="switch">
+          <input type="checkbox" id="nav_explore" data-key="nav_explore" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="nav_subscriptions">Subscriptions<span class="sub">"Subscriptions" nav item</span></label>
+        <label class="switch">
+          <input type="checkbox" id="nav_subscriptions" data-key="nav_subscriptions" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="nav_you">You<span class="sub">"You" nav item</span></label>
+        <label class="switch">
+          <input type="checkbox" id="nav_you" data-key="nav_you" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="nav_more">More from YouTube<span class="sub">Premium / Music / Kids section</span></label>
+        <label class="switch">
+          <input type="checkbox" id="nav_more" data-key="nav_more" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="nav_footer">Footer links<span class="sub">Help, feedback, report history, copyright</span></label>
+        <label class="switch">
+          <input type="checkbox" id="nav_footer" data-key="nav_footer" />
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="nav_full">Hide entire sidebar<span class="sub">Removes the whole left nav</span></label>
+        <label class="switch">
+          <input type="checkbox" id="nav_full" data-key="nav_full" />
+          <span class="track"></span>
+        </label>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
