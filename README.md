@@ -2,8 +2,8 @@
 
 A tiny Chrome/Edge/Brave/Arc extension that blanks out the noise on YouTube —
 home-page recommendations, Shorts, the watch-page "up next" sidebar, and the filter
-chip bar — while leaving the header and left navigation fully intact. Everything is
-toggleable from the toolbar popup, individually or all at once.
+chip bar — and optionally trims items from the left navigation too. The header stays
+intact. Everything is toggleable from the toolbar popup, individually or all at once.
 
 ## Install (Developer mode — no store needed)
 
@@ -24,6 +24,20 @@ Changes apply instantly to any open YouTube tab — no reload required.
 | **Shorts** | All Shorts shelves and Shorts links (home, search, sidebar) |
 | **Watch sidebar recs** | The "up next" / related column on video watch pages |
 | **Filter chip bar** | The All / Music / Gaming… chips above the home feed |
+
+### Left sidebar / nav (off by default)
+
+These are opt-in — they start **off** so your navigation is untouched until you turn
+them on. Each one removes the whole nav entry (or section), not just its label.
+
+| Toggle | Hides |
+| --- | --- |
+| **Explore** | The "Explore" section (Music, Live, Gaming, etc.) |
+| **Subscriptions** | The Subscriptions nav entry and its channel-list section |
+| **You** | The "You" nav entry / section |
+| **More from YouTube** | The Premium / Music / Kids section |
+| **Footer links** | Help, Send feedback, Report history, and the copyright footer |
+| **Hide entire sidebar** | Removes the whole left nav at once (overrides the items above) |
 
 ## How it works
 
